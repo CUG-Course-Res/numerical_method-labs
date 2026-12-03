@@ -54,4 +54,14 @@ octave --no-gui --quiet --eval "addpath('src'); q1_linear_system"
 
 详细过程见 [./details/q1_linear_system.md](./details/q1_linear_system.md) .
 
-### 2.
+### 2. 余弦函数的 Lagrange 插值
+
+```sh
+octave --no-gui --quiet --eval "addpath('src'); q2_cos_interpolation"
+```
+
+1. 选节点 : 在 $[0,\pi]$ 上为二、三、五次插值分别取 3、4、6 个节点 , 节点值为 $y_i=\cos x_i$ .
+2. 构造多项式 : 用 Lagrange 基函数 $L_i$ 加权节点值 , 得到 $P(x)=\sum_i y_iL_i(x)$ .
+3. 比较曲线 : 把原函数和三条插值曲线画在 `output/q2_cos.png` . 在 1001 个绘图点上 , 三组最大绝对误差依次约为 $0.349144$、$0.0109556$、$0.000262478$ .
+
+详细过程见 [./details/q2_cos_interpolation.md](./details/q2_cos_interpolation.md) .
