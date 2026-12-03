@@ -89,3 +89,16 @@ octave --no-gui --quiet --eval "addpath('src'); q4_temperature"
 3. 比较结果 : 三次、五次拟合的残差平方和分别为 $98.44668626$ 和 $19.85473110$ . 散点与两条曲线见 `output/q4_temperature.png` .
 
 详细过程见 [./details/q4_temperature.md](./details/q4_temperature.md) .
+
+### 5. 反常积分的数值计算
+
+```sh
+octave --no-gui --quiet --eval "addpath('src'); q5_fractional_integral"
+```
+
+1. 写出积分 : 代入 $\alpha=1-\beta$ 和 $f(s)=-\cos s$ , 得 $J_\beta(t)=-\int_0^t(t-s)^{-\beta}\cos s\,ds$ .
+2. 判断端点 : $\beta=0$ 时为 $-\sin t$ ; $0<\beta<1$ 时奇性可积 ; $\beta=1$ 在本题所有正时间采样点上发散 .
+3. 计算有限值 : 令 $t-s=tu^{10}$ 消去端点奇性 , 再用复化 Simpson 公式求积 , 不调用 `integral` .
+4. 查看结果 : `output/q5_values.csv` 保留全部参数行 , `output/q5_integral.png` 只绘制 $\beta=0,0.1,\ldots,0.9$ 的有限值 .
+
+详细过程见 [./details/q5_fractional_integral.md](./details/q5_fractional_integral.md) .
