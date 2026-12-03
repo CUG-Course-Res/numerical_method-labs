@@ -77,3 +77,15 @@ octave --no-gui --quiet --eval "addpath('src'); q3_runge"
 3. 比较结果 : 从 5 个节点增至 17 个时 , 该点的绝对误差由 $0.0716836$ 增至 $2.62095$ . 在 `output/q3_runge.png` 中观察两端附近节点之间的振荡 .
 
 详细过程见 [./details/q3_runge.md](./details/q3_runge.md) .
+
+### 4. 用最小二乘法拟合气温
+
+```sh
+octave --no-gui --quiet --eval "addpath('src'); q4_temperature"
+```
+
+1. 建立模型 : 使用 $t=0,\ldots,24$ 的 25 个整点观测值 , 令 $u=(t-12)/12$ , 分别拟合三次和五次多项式 .
+2. 求系数 : 设计矩阵每行取 $(1,u_i,\ldots,u_i^d)$ , 解正规方程 $A^TAa=A^Ty$ , 使残差平方和最小 .
+3. 比较结果 : 三次、五次拟合的残差平方和分别为 $98.44668626$ 和 $19.85473110$ . 散点与两条曲线见 `output/q4_temperature.png` .
+
+详细过程见 [./details/q4_temperature.md](./details/q4_temperature.md) .
