@@ -65,3 +65,15 @@ octave --no-gui --quiet --eval "addpath('src'); q2_cos_interpolation"
 3. 比较曲线 : 把原函数和三条插值曲线画在 `output/q2_cos.png` . 在 1001 个绘图点上 , 三组最大绝对误差依次约为 $0.349144$、$0.0109556$、$0.000262478$ .
 
 详细过程见 [./details/q2_cos_interpolation.md](./details/q2_cos_interpolation.md) .
+
+### 3. 验证 Runge 现象
+
+```sh
+octave --no-gui --quiet --eval "addpath('src'); q3_runge"
+```
+
+1. 选节点 : 对 $f(x)=1/(1+12x^2)$ , 在 $[-1,1]$ 上分别取 5、9、13、17 个等距节点 .
+2. 构造插值 : 每组节点构造一个整体 Lagrange 多项式 , 在 $x=0.98$ 处求值 , 并与题给真值 $0.079841594276955$ 比较 .
+3. 比较结果 : 从 5 个节点增至 17 个时 , 该点的绝对误差由 $0.0716836$ 增至 $2.62095$ . 在 `output/q3_runge.png` 中观察两端附近节点之间的振荡 .
+
+详细过程见 [./details/q3_runge.md](./details/q3_runge.md) .
